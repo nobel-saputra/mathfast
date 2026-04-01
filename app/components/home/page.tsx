@@ -2,12 +2,14 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 
 type Level = {
   id: string;
   title: string;
   description: string;
-  emoji: string;
+  emoji?: string;
+  image?: string;
   bgColor: string;
   borderColor: string;
   hoverBorder: string;
@@ -24,7 +26,7 @@ const levels: Level[] = [
     id: "noob",
     title: "Noob",
     description: "Learning the ropes and basic counting.",
-    emoji: "🌱",
+    image: "/noob.png",
     bgColor: "bg-white/80",
     borderColor: "border-white/80",
     hoverBorder: "hover:border-emerald-300",
@@ -39,7 +41,7 @@ const levels: Level[] = [
     id: "easy",
     title: "Easy",
     description: "A gentle start with basic arithmetic.",
-    emoji: "⭐",
+    image: "/noob.png",
     bgColor: "bg-white/80",
     borderColor: "border-white/80",
     hoverBorder: "hover:border-yellow-300",
@@ -54,7 +56,7 @@ const levels: Level[] = [
     id: "medium",
     title: "Medium",
     description: "Starting to get serious.",
-    emoji: "🔥",
+    image: "/noob.png",
     bgColor: "bg-white/80",
     borderColor: "border-white/80",
     hoverBorder: "hover:border-red-300",
@@ -69,7 +71,7 @@ const levels: Level[] = [
     id: "hard",
     title: "Hard",
     description: "The real challenge begins here.",
-    emoji: "💀",
+    image: "/noob.png",
     bgColor: "bg-white/80",
     borderColor: "border-white/80",
     hoverBorder: "hover:border-violet-300",
@@ -84,7 +86,7 @@ const levels: Level[] = [
     id: "nightmare",
     title: "Nightmare",
     description: "True difficulty for the brave souls.",
-    emoji: "👻",
+    image: "/noob.png",
     bgColor: "bg-white/80",
     borderColor: "border-white/80",
     hoverBorder: "hover:border-pink-300",
@@ -99,7 +101,7 @@ const levels: Level[] = [
     id: "genius",
     title: "Only Genius",
     description: "Mathematical godhood awaits you.",
-    emoji: "🧠",
+    image: "/noob.png",
     bgColor: "bg-zinc-900",
     borderColor: "border-orange-500/30",
     hoverBorder: "hover:border-orange-400",
@@ -119,11 +121,9 @@ export default function Mathasik() {
   const [modalVisible, setModalVisible] = useState(false);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
   }, []);
 
-  // Animate modal in after state is set
   useEffect(() => {
     if (modalLevel) {
       const t = setTimeout(() => setModalVisible(true), 10);
@@ -143,7 +143,7 @@ export default function Mathasik() {
 
   return (
     <div className="min-h-screen bg-[#FFD45A] relative overflow-hidden">
-      {/* Decorative fblobs */}
+      {/* Decorative blobs */}
       <div className="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-yellow-200 opacity-40 blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 -left-15 w-64 h-64 rounded-full bg-red-200 opacity-30 blur-3xl pointer-events-none" />
       <div className="absolute top-1/2 left-[8%] w-48 h-48 rounded-full bg-emerald-200 opacity-25 blur-3xl pointer-events-none" />
@@ -154,7 +154,7 @@ export default function Mathasik() {
           <div className="w-10 h-10 rounded-full bg-linear-to-br from-orange-400 to-red-500 flex items-center justify-center shadow-lg shadow-orange-300/50">
             <span className="text-lg">⭐</span>
           </div>
-          <span className="text-xl font-extrabold text-zinc-900 tracking-tight">Mathasik</span>
+          <span className="text-2xl font-extrabold text-zinc-900 tracking-tight">Calculex</span>
         </div>
         <button className="absolute right-10 top-7 w-10 h-10 rounded-full border-2 border-orange-400/40 flex items-center justify-center text-orange-500 font-bold text-base hover:bg-orange-100/60 transition-colors duration-200">?</button>
       </header>
@@ -192,9 +192,9 @@ export default function Mathasik() {
                   </div>
                 )}
 
-                {/* Icon — centered at top */}
+                {/* Icon — DIPERBESAR: w-32 h-32 (dari w-20 h-20) */}
                 <div className="flex justify-center mb-5">
-                  <div className={["w-14 h-14 rounded-full flex items-center justify-center text-3xl", "transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6", level.iconBg].join(" ")}>{level.emoji}</div>
+                  <div className={["w-32 h-32 flex items-center justify-center", "transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"].join(" ")}>{level.image ? <Image src={level.image} alt={level.title} width={128} height={128} className="object-contain drop-shadow-md" /> : level.emoji}</div>
                 </div>
 
                 {/* Text */}
@@ -219,9 +219,9 @@ export default function Mathasik() {
               ✕
             </button>
 
-            {/* Icon */}
+            {/* Modal Icon — tetap w-32 h-32 */}
             <div className="flex justify-center mb-5">
-              <div className={`w-20 h-20 rounded-full flex items-center justify-center text-4xl ${modalLevel.iconBg}`}>{modalLevel.emoji}</div>
+              <div className="w-32 h-32 flex items-center justify-center">{modalLevel.image ? <Image src={modalLevel.image} alt={modalLevel.title} width={128} height={128} className="object-contain drop-shadow-xl" /> : modalLevel.emoji}</div>
             </div>
 
             {/* Content */}
@@ -241,7 +241,9 @@ export default function Mathasik() {
               <button onClick={closeModal} className={["flex-1 py-3 rounded-2xl text-sm font-semibold transition-all duration-200", "hover:scale-[1.02] active:scale-[0.98]", modalLevel.dark ? "bg-zinc-700 text-zinc-200 hover:bg-zinc-600" : "bg-stone-100 text-stone-600 hover:bg-stone-200"].join(" ")}>
                 Cancel
               </button>
-              <button onClick={() => router.push(`/components/levels/${modalLevel.id}`)} className={["flex-2 py-3 rounded-2xl text-sm font-bold text-white transition-all duration-200", "shadow-lg hover:shadow-xl hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.98]", modalLevel.modalBtnBg, modalLevel.modalBtnShadow].join(" ")}>Let&apos;s Play! →</button>
+              <button onClick={() => router.push(`/components/levels/${modalLevel.id}`)} className={["flex-2 py-3 rounded-2xl text-sm font-bold text-white transition-all duration-200", "shadow-lg hover:shadow-xl hover:scale-[1.02] hover:-translate-y-0.5 active:scale-[0.98]", modalLevel.modalBtnBg, modalLevel.modalBtnShadow].join(" ")}>
+                Let&apos;s Play! →
+              </button>
             </div>
           </div>
         </div>
