@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useLayoutEffect, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 
@@ -41,7 +41,7 @@ const levels: Level[] = [
     id: "easy",
     title: "Easy",
     description: "A gentle start with basic arithmetic.",
-    image: "/noob.png",
+    image: "/easy-level.png",
     bgColor: "bg-white/80",
     borderColor: "border-white/80",
     hoverBorder: "hover:border-yellow-300",
@@ -56,7 +56,7 @@ const levels: Level[] = [
     id: "medium",
     title: "Medium",
     description: "Starting to get serious.",
-    image: "/noob.png",
+    image: "/medium.png",
     bgColor: "bg-white/80",
     borderColor: "border-white/80",
     hoverBorder: "hover:border-red-300",
@@ -71,7 +71,7 @@ const levels: Level[] = [
     id: "hard",
     title: "Hard",
     description: "The real challenge begins here.",
-    image: "/noob.png",
+    image: "/hard.png",
     bgColor: "bg-white/80",
     borderColor: "border-white/80",
     hoverBorder: "hover:border-violet-300",
@@ -86,7 +86,7 @@ const levels: Level[] = [
     id: "nightmare",
     title: "Nightmare",
     description: "True difficulty for the brave souls.",
-    image: "/noob.png",
+    image: "/nightmare.png",
     bgColor: "bg-white/80",
     borderColor: "border-white/80",
     hoverBorder: "hover:border-pink-300",
@@ -120,7 +120,7 @@ export default function Mathasik() {
   const [modalLevel, setModalLevel] = useState<Level | null>(null);
   const [modalVisible, setModalVisible] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     setMounted(true);
   }, []);
 
@@ -150,11 +150,9 @@ export default function Mathasik() {
 
       {/* Header */}
       <header className={`flex justify-center items-center px-10 pt-7 relative transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-4"}`}>
-        <div className="flex items-center gap-2.5">
-          <div className="w-10 h-10 rounded-full bg-linear-to-br from-orange-400 to-red-500 flex items-center justify-center shadow-lg shadow-orange-300/50">
-            <span className="text-lg">⭐</span>
-          </div>
-          <span className="text-2xl font-extrabold text-zinc-900 tracking-tight">Calculex</span>
+        {/* Container Logo */}
+        <div className="flex items-center justify-center h-24 z-10">
+          <Image src="/logo.png" alt="Logo" width={150} height={48} className="object-contain h-full w-auto" priority />
         </div>
         <button className="absolute right-10 top-7 w-10 h-10 rounded-full border-2 border-orange-400/40 flex items-center justify-center text-orange-500 font-bold text-base hover:bg-orange-100/60 transition-colors duration-200">?</button>
       </header>
@@ -192,9 +190,9 @@ export default function Mathasik() {
                   </div>
                 )}
 
-                {/* Icon — DIPERBESAR: w-32 h-32 (dari w-20 h-20) */}
+                {/* Icon - Diperbesar menjadi w-56 h-56 dan width/height Image jadi 256 */}
                 <div className="flex justify-center mb-5">
-                  <div className={["w-32 h-32 flex items-center justify-center", "transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"].join(" ")}>{level.image ? <Image src={level.image} alt={level.title} width={128} height={128} className="object-contain drop-shadow-md" /> : level.emoji}</div>
+                  <div className={["w-56 h-56 flex items-center justify-center", "transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-6"].join(" ")}>{level.image ? <Image src={level.image} alt={level.title} width={256} height={256} className="object-contain w-full h-full drop-shadow-md" /> : level.emoji}</div>
                 </div>
 
                 {/* Text */}
@@ -219,9 +217,9 @@ export default function Mathasik() {
               ✕
             </button>
 
-            {/* Modal Icon — tetap w-32 h-32 */}
+            {/* Modal Icon - Diperbesar agar sesuai dengan card */}
             <div className="flex justify-center mb-5">
-              <div className="w-32 h-32 flex items-center justify-center">{modalLevel.image ? <Image src={modalLevel.image} alt={modalLevel.title} width={128} height={128} className="object-contain drop-shadow-xl" /> : modalLevel.emoji}</div>
+              <div className="w-56 h-56 flex items-center justify-center">{modalLevel.image ? <Image src={modalLevel.image} alt={modalLevel.title} width={256} height={256} className="object-contain w-full h-full drop-shadow-xl" /> : modalLevel.emoji}</div>
             </div>
 
             {/* Content */}
