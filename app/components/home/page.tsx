@@ -161,7 +161,7 @@ export default function Mathasik() {
       <div className="text-center px-5 pt-12 pb-10">
         <h1 className={`text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-4 transition-all duration-700 delay-100 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>
           <span className="text-zinc-900">Welcome to </span>
-          <span className="text-orange-500">Mathasik</span>
+          <span className="text-orange-500">Calculex</span>
         </h1>
         <p className={`text-base md:text-lg text-[#212529] max-w-md mx-auto leading-relaxed transition-all duration-700 delay-200 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"}`}>Sharpen your brain with arithmetic practice every day :)</p>
       </div>
